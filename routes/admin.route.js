@@ -5,7 +5,8 @@ const router = express.Router();
 const { 
  LoginAdmin,
  registerAdmin,
- getAllAdmins
+ getAllAdmins,
+ deleteAdminById,
 } = require("../controllers/admin.controller");
 
 
@@ -14,6 +15,6 @@ router.get("/admins", getAllAdmins);
 router.post("/sign-up", registerAdmin);
 router.post("/login", LoginAdmin);
 router.patch("/:id", LoginAdmin );
-router.delete("/:id", LoginAdmin)
+router.delete("/:id", deleteAdminById)
 
 module.exports = router;
