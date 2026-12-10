@@ -166,7 +166,7 @@ const updateProductById = async (req, res, next) => {
   inStock: Joi.boolean().default()
  });
 
- const { error, value } = articleSchema.validate(req.body);
+ const { error, value } = productSchema.validate(req.body);
 
  if (error) {
   return res.status(400).json('Please provide product details');

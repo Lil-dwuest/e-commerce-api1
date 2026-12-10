@@ -18,7 +18,7 @@ router.get("/products", getAllProduct);
 
 router.get("/products/:id", getProductById);
 
-router.put("/products/:id", requireAuth, requireAdmin, updateProductById);
+router.patch("/products/:id", requireAuth, requireAdmin, updateProductById);
 
 router.delete("/products/:id", requireAuth, requireAdmin, deleteProductById);
 
