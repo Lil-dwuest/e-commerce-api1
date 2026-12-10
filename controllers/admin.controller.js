@@ -106,6 +106,49 @@ const LoginAdmin = async (req, res, next) => {
   }
 };
 
+const updateAdminById = async (req, res, next) => {
+  const adminSchema = Joi.object({
+    name: Joi.string().min(2).required(),
+    email: Joi.string().email().required(),
+    password: Joi.string().min(6).required()
+  });
+
+  const { error, value } = adminSchema.validate(req.body);
+
+  if (error) {
+    return res.status(400).json({
+      message: error.details[0].message
+    });
+  }
+
+  try {
+    const updatedAdmin = await AdminModel.findByIdAndUpdate(
+      req.params.id,
+      { ...value },
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
+
+    if (!updatedAdmin) {
+      return res.status(404).json({
+        message: "Admin not found"
+      });
+    }
+
+    return res.status(200).json({
+      message: "Admin updated successfully",
+      data: updatedAdmin,
+    });
+
+  } catch (error) {
+    next(error);
+  }
+};
+
+
+
 const deleteAdminById = async (req, res, next) => {
   try {
     //const { id } = req.params;
@@ -130,4 +173,13 @@ module.exports = {
   LoginAdmin, 
   registerAdmin,
   getAllAdmins,
+  updateAdminById,
+  deleteAdminById,
 }
+
+console.log({
+  LoginAdmin: typeof LoginAdmin,
+  registerAdmin: typeof registerAdmin,
+  getAllAdmins: typeof getAllAdmins,
+  deleteAdminById: typeof deleteAdminById
+});

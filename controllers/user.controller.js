@@ -105,6 +105,48 @@ const getAllUsers = async (req, res, next) => {
  }
 };
 
+const updateUserById = async (req, res, next) => {
+  const userSchema = Joi.object({
+    name: Joi.string().min(2).required(),
+    email: Joi.string().email().required(),
+    password: Joi.string().min(6).required()
+  });
+
+  const { error, value } = userSchema.validate(req.body);
+
+  if (error) {
+    return res.status(400).json({
+      message: error.details[0].message
+    });
+  }
+
+  try {
+    const updatedUser = await UserModel.findByIdAndUpdate(
+      req.params.id,
+      { ...value },
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
+
+    if (!updatedUser) {
+      return res.status(404).json({
+        message: "User not found"
+      });
+    }
+
+    return res.status(200).json({
+      message: "User updated successfully",
+      data: updatedUser,
+    });
+
+  } catch (error) {
+    next(error);
+  }
+};
+
+
 
 const deleteUserById = async (req, res, next) => {
   try {
@@ -128,4 +170,4 @@ const deleteUserById = async (req, res, next) => {
 
 
 
-module.exports = { LoginUser, registerUser, getAllUsers, deleteUserById };
+module.exports = { LoginUser, registerUser, getAllUsers, updateUserById, deleteUserById };
