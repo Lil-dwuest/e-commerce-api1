@@ -141,7 +141,7 @@ const getProductById = async (req, res, next) => {
  try {
   const products = await ProductModel.findById(req.params.id)
 
-  if (!product) {
+  if (!products) {
    return res.status(404).json({
     message: `product with ${req.params.id} not found`
    });
