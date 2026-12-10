@@ -2,16 +2,11 @@
 const mongoose = require("mongoose");
 
 const adminSchema = new mongoose.Schema({
- firstName: {
+ name: {
   type: String,
   required: true
  },
-
- lastName: {
-  type: String,
-  required: true
- },
-
+ 
  email: {
   type: String,
   required: true,
@@ -20,7 +15,7 @@ const adminSchema = new mongoose.Schema({
   trim: true
  },
 
- passwordHash: {
+ password: {
   type: String,
   required: true,
  },

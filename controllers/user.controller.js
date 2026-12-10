@@ -7,8 +7,7 @@ const bcrypt = require("bcrypt");
 const registerUser = async (req, res, next) => {
  
  const registerSchema = Joi.object({
-  firstName: Joi.string().min(2).required(),
-  lastName: Joi.string().min(2).required(),
+  name: Joi.string().min(2).required(),
   email: Joi.string().email().required().lowercase().trim(),
   password: Joi.string().required()
  });
@@ -19,7 +18,7 @@ const registerUser = async (req, res, next) => {
  }
  
  try {
-  const {email, password, firstName, lastName} = req.body
+  const {email, password, name} = req.body
 
   const existingUser = await UserModel.findOne({email: email});
   
@@ -33,8 +32,7 @@ const registerUser = async (req, res, next) => {
   const user = new UserModel({
    email: email,
    password: hashed,
-   firstName: firstName,
-   lastName: lastName
+   name: name,
   })
 
   await user.save();
@@ -72,7 +70,7 @@ const LoginUser = async (req, res, next) => {
   if (!isMatch) throw new Error('Invalid credentials');
 
   const token = jwt.sign(
-   {userId: user._id, firstName: user.firstName, lastName: user.lastName }, //payload
+   {userId: user._id, name: user.name }, //payload
    process.env.JWT_SECRET, // secret
    { expiresIn: '7d' } //options
   );
@@ -80,13 +78,12 @@ const LoginUser = async (req, res, next) => {
   const resUser = {
     _id: user._id,
     email: user.email,
-    firstName: user.firstName, 
-    lastName: user.lastName
+    name: user.name, 
   }
 
   return res.status(200).json({
    message: "Logged In",
-   user: user,
+   user: resUser,
    token
   })
  } catch (error) {
@@ -109,4 +106,26 @@ const getAllUsers = async (req, res, next) => {
 };
 
 
-module.exports = { LoginUser, registerUser, getAllUsers  };
+const deleteUserById = async (req, res, next) => {
+  try {
+    //const { id } = req.params;
+    const id = await UserModel.findByIdAndDelete(req.params.id);
+
+    if (!id) {
+      return res.status(404).json({
+        message: "User not found"
+      });
+    }
+
+    res.status(200).json({
+      message: "User deleted successfully"
+    });
+
+  } catch (error) {
+    next(error);
+  }
+};
+
+
+
+module.exports = { LoginUser, registerUser, getAllUsers, deleteUserById };
