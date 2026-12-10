@@ -148,8 +148,7 @@ function saveSession(payload, role) {
   localStorage.setItem("shop_token", state.token);
   localStorage.setItem("shop_role", role);
 
-  // Store safe display information only.
-  // Never store a password or password hash.
+  
   const safeUser = state.user
     ? {
         _id: state.user._id,
