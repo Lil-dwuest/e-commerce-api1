@@ -159,11 +159,11 @@ const getProductById = async (req, res, next) => {
 
 const updateProductById = async (req, res, next) => {
  const productSchema = Joi.object({
-  name: Joi.string().min().required(),
+  name: Joi.string().min(3).required(),
   price: Joi.number().min(0).required(),
   description: Joi.string().optional(),
   category: Joi.string().required(),
-  inStock: Joi.boolean().default()
+  inStock: Joi.boolean().default(true)
  });
 
  const { error, value } = productSchema.validate(req.body);
